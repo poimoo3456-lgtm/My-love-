@@ -33,10 +33,11 @@ textarea,input{
   padding:10px;
   border-radius:10px;
   border:1px solid #ccc;
+  font-size:14px;
 }
 
 button{
-  margin-top:10px;
+  margin-top:15px;
   padding:10px;
   width:100%;
   border:none;
@@ -50,6 +51,7 @@ button{
 .story{
   white-space:pre-line;
   margin-top:15px;
+  font-size:16px;
 }
 
 .hidden{ display:none; }
@@ -57,6 +59,7 @@ button{
 </head>
 <body>
 
+<!-- หน้า Creator -->
 <div class="box" id="creator">
   <h2>💖 สร้างเซอร์ไพรส์แฟน</h2>
 
@@ -69,11 +72,10 @@ button{
   <button onclick="generateLink()">สร้างลิงก์ 💌</button>
 
   <textarea id="result" placeholder="ลิงก์จะขึ้นตรงนี้..." readonly></textarea>
-
-  <button onclick="copyLink()">📋 คัดลอกลิงก์</button>
 </div>
 
 
+<!-- หน้า Viewer -->
 <div class="box hidden" id="viewer">
   <h2 id="title">🔐 ใส่รหัสก่อน</h2>
 
@@ -91,6 +93,7 @@ button{
 
 <script>
 
+// =================== สร้างลิงก์ ===================
 function generateLink(){
 
   const message=document.getElementById("message").value.trim();
@@ -125,24 +128,7 @@ function generateLink(){
 }
 
 
-// ===== ปุ่มคัดลอกลิงก์ =====
-function copyLink(){
-  const link=document.getElementById("result").value;
-
-  if(link===""){
-    alert("ยังไม่มีลิงก์ให้คัดลอก 💔");
-    return;
-  }
-
-  navigator.clipboard.writeText(link).then(()=>{
-    alert("คัดลอกลิงก์แล้ว 💖");
-  }).catch(()=>{
-    alert("คัดลอกไม่ได้ ลองกดค้างแล้วคัดลอกเองนะ");
-  });
-}
-
-
-// ===== โหลดข้อมูลจากลิงก์ =====
+// =================== โหลดข้อมูลจากลิงก์ ===================
 function getData(){
   const params=new URLSearchParams(window.location.search);
   const encoded=params.get("data");
@@ -163,7 +149,7 @@ if(data){
 }
 
 
-// ===== ปลดล็อก =====
+// =================== ปลดล็อก ===================
 function unlock(){
 
   const input=document.getElementById("inputPass").value;
